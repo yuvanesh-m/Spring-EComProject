@@ -1,6 +1,6 @@
 # 🛒 Spring Boot E-Commerce Project
 
-A backend E-Commerce application developed using **Spring Boot** following a layered architecture. The application exposes REST APIs, integrates with MySQL using Spring Data JPA, and is fully **Dockerized** using Docker and Docker Compose.
+A backend E-Commerce application developed using **Spring Boot** following a layered architecture. The application exposes REST APIs, integrates with **MySQL** using Spring Data JPA, improves performance with **Redis Caching**, and is fully containerized using **Docker** and **Docker Compose**.
 
 ---
 
@@ -10,7 +10,8 @@ A backend E-Commerce application developed using **Spring Boot** following a lay
 - Spring Boot 4.1.0
 - Spring MVC
 - Spring Data JPA
-- MySQL
+- MySQL 8.0
+- Redis
 - Maven
 - Lombok
 - Docker
@@ -25,55 +26,60 @@ A backend E-Commerce application developed using **Spring Boot** following a lay
 - CRUD Operations
 - Spring Data JPA Integration
 - MySQL Database Connectivity
+- Redis Caching
+- Spring Cache Abstraction
 - Dependency Injection
 - Dockerized Spring Boot Application
 - Multi-container deployment using Docker Compose
-- Automatic MySQL container initialization
-- Persistent MySQL storage using Docker Volumes
-- Health Check support for MySQL container
+- Persistent MySQL & Redis storage using Docker Volumes
+- Health Check support for MySQL and Redis containers
 - Spring Boot DevTools support during development
+
+---
+
+## 🚀 Redis Caching
+
+Redis is integrated to cache frequently accessed product data and reduce database queries.
+
+### Cache Annotations Used
+
+- `@Cacheable` – Stores frequently accessed product data in Redis.
+- `@CachePut` – Updates the cached product after modification.
+- `@CacheEvict` – Removes product data from the cache after deletion.
+
+### Benefits
+
+- Faster API responses
+- Reduced MySQL load
+- In-memory data access
+- Automatic cache expiration (TTL configured)
 
 ---
 
 ## 🐳 Docker Support
 
-This project is fully containerized.
+The application is fully containerized.
 
 ### Docker Components
 
-- Dockerfile for packaging the Spring Boot application.
-- Docker Compose for orchestrating multiple containers.
-- MySQL 8.0 container.
-- Spring Boot application container.
-- Docker Network for container communication.
-- Docker Volume for persistent MySQL data.
-- Health Check to ensure MySQL starts before the application.
+- Dockerfile for packaging the Spring Boot application
+- Docker Compose for orchestrating multiple containers
+- Spring Boot Application Container
+- MySQL 8.0 Container
+- Redis Container
+- Docker Network for inter-container communication
+- Persistent Docker Volumes for MySQL and Redis
+- Health Checks for MySQL and Redis
 
-### Build Docker Image
+---
 
-```bash
-mvn clean package
+## 📦 Docker Containers
 
-docker build -t spring-ecom-app .
-```
-
-### Run Using Docker Compose
-
-```bash
-docker compose up --build
-```
-
-or
-
-```bash
-docker-compose up --build
-```
-
-### Stop Containers
-
-```bash
-docker compose down
-```
+| Container | Purpose |
+|-----------|---------|
+| ecom-app | Spring Boot Application |
+| mysql-db | MySQL Database |
+| redis-cache | Redis Cache |
 
 ---
 
@@ -82,36 +88,84 @@ docker compose down
 ```
                     Docker Compose
                            │
-        ┌──────────────────┴──────────────────┐
-        │                                     │
-        ▼                                     ▼
- Spring Boot Container              MySQL Container
-      (ecom-app)                       (mysql-db)
-            │                               │
-            └──────── ecom-network ─────────┘
-                         │
-                   Docker Volume
-                    (mysql-data)
+      ┌────────────────────┼────────────────────┐
+      │                    │                    │
+      ▼                    ▼                    ▼
+ Spring Boot          MySQL Server          Redis Cache
+ (ecom-app)            (mysql-db)          (redis-cache)
+      │                    │                    │
+      └────────────── ecom-network ─────────────┘
+                           │
+          ┌────────────────┴────────────────┐
+          ▼                                 ▼
+     mysql-data                       redis-data
 ```
 
 ---
 
-## 🛠 Project Structure
+## ⚙️ Build the Project
+
+```bash
+mvn clean package
+```
+
+---
+
+## 🐳 Build Docker Image
+
+```bash
+docker build -t spring-ecom-app .
+```
+
+---
+
+## ▶️ Run Using Docker Compose
+
+```bash
+docker compose up --build
+```
+
+Run in detached mode:
+
+```bash
+docker compose up -d --build
+```
+
+---
+
+## ⏹ Stop Containers
+
+```bash
+docker compose down
+```
+
+Remove containers and volumes:
+
+```bash
+docker compose down -v
+```
+
+---
+
+## 📁 Project Structure
 
 ```
 SpringBootProject
 │
 ├── src/
+│   ├── main/
+│   │   ├── java/
+│   │   └── resources/
+│   └── test/
+│
 ├── target/
-│     └── ecom-app.jar
+│   └── ecom-app.jar
+│
 ├── Dockerfile
 ├── docker-compose.yml
 ├── pom.xml
 └── README.md
 ```
-
----
-
 
 ---
 
