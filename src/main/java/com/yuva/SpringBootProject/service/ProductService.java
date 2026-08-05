@@ -5,6 +5,9 @@ import java.util.List;
 import java.util.Optional;
 
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.cache.annotation.CacheEvict;
+import org.springframework.cache.annotation.CachePut;
+import org.springframework.cache.annotation.Cacheable;
 import org.springframework.stereotype.Service;
 import org.springframework.web.bind.annotation.RequestPart;
 import org.springframework.web.multipart.MultipartFile;
@@ -23,11 +26,12 @@ public class ProductService {
 		return repo.findAll();
 	}
 
+	@Cacheable(value= "product" , key ="#prodId")
 	public Product getProduct(int prodId) {
 		
 		return repo.findById(prodId).orElse(new Product());
 	}
-
+	
 	public Product addProduct(@RequestPart Product product, 
 							 @RequestPart MultipartFile imageFile) throws IOException {
 		product.setImageName(imageFile.getOriginalFilename());
@@ -37,6 +41,7 @@ public class ProductService {
 		return repo.save(product);
 	}
 
+	@CachePut(value="product" , key="#id")
 	public Product updateProduct(int id, Product product, MultipartFile img) throws IOException {
 		product.setImageName(img.getName());
 		product.setImageType(img.getContentType());
@@ -45,6 +50,7 @@ public class ProductService {
 		return repo.save(product);
 	}
 
+	@CacheEvict(value="product",key="#id")
 	public Boolean deleteProduct(int id) {
 		Product p = repo.findById(id).orElse(null);
 		if(p==null)return false;
