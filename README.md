@@ -1,6 +1,6 @@
 # 🛒 Spring Boot E-Commerce Project
 
-A backend E-Commerce application developed using **Spring Boot** following a layered architecture. The application exposes REST APIs, integrates with **MySQL** using Spring Data JPA, improves performance with **Redis Caching**, and is fully containerized using **Docker** and **Docker Compose**.
+A backend E-Commerce application developed using **Spring Boot** following a layered architecture. The application exposes REST APIs, integrates with **MySQL** using Spring Data JPA, improves performance with **Redis Caching**, secures APIs using **Spring Security & JWT Authentication**, and is fully containerized using **Docker** and **Docker Compose**.
 
 ---
 
@@ -10,6 +10,10 @@ A backend E-Commerce application developed using **Spring Boot** following a lay
 - Spring Boot 4.1.0
 - Spring MVC
 - Spring Data JPA
+- Spring Security
+- JWT (JSON Web Token)
+- JJWT
+- BCrypt Password Encoder
 - MySQL 8.0
 - Redis
 - Maven
@@ -29,11 +33,41 @@ A backend E-Commerce application developed using **Spring Boot** following a lay
 - Redis Caching
 - Spring Cache Abstraction
 - Dependency Injection
+- Spring Security Integration
+- JWT-based Stateless Authentication
+- BCrypt Password Encryption
+- User Registration & Authentication
+- Custom JWT Authentication Filter
+- Protected REST APIs
 - Dockerized Spring Boot Application
 - Multi-container deployment using Docker Compose
 - Persistent MySQL & Redis storage using Docker Volumes
 - Health Check support for MySQL and Redis containers
 - Spring Boot DevTools support during development
+
+---
+
+## 🔐 JWT Authentication
+
+The application uses **Spring Security** with **JWT (JSON Web Token)** to secure REST APIs.
+
+### Authentication Workflow
+
+- User credentials are securely stored using **BCrypt Password Encoding**.
+- Users are authenticated using **Spring Security AuthenticationManager**.
+- Upon successful authentication, a signed **JWT Token** is generated.
+- Every secured request must include the JWT in the **Authorization** header.
+- A custom **JWT Filter** validates the token before allowing access to protected resources.
+- Stateless authentication eliminates the need for server-side sessions.
+
+### Security Features
+
+- Spring Security Filter Chain
+- Stateless Authentication
+- JWT Token Generation & Validation
+- Custom JWT Filter
+- Custom UserDetailsService
+- BCrypt Password Encoding
 
 ---
 
@@ -75,8 +109,8 @@ The application is fully containerized.
 
 ## 📦 Docker Containers
 
-| Container | Purpose |
-|-----------|---------|
+| **Container** | **Purpose** |
+|--------------|-------------|
 | ecom-app | Spring Boot Application |
 | mysql-db | MySQL Database |
 | redis-cache | Redis Cache |
@@ -85,14 +119,14 @@ The application is fully containerized.
 
 ## 🏗 Docker Architecture
 
-```
+```text
                     Docker Compose
                            │
       ┌────────────────────┼────────────────────┐
       │                    │                    │
       ▼                    ▼                    ▼
  Spring Boot          MySQL Server          Redis Cache
- (ecom-app)            (mysql-db)          (redis-cache)
+ (ecom-app)            (mysql-db)         (redis-cache)
       │                    │                    │
       └────────────── ecom-network ─────────────┘
                            │
@@ -143,28 +177,6 @@ Remove containers and volumes:
 
 ```bash
 docker compose down -v
-```
-
----
-
-## 📁 Project Structure
-
-```
-SpringBootProject
-│
-├── src/
-│   ├── main/
-│   │   ├── java/
-│   │   └── resources/
-│   └── test/
-│
-├── target/
-│   └── ecom-app.jar
-│
-├── Dockerfile
-├── docker-compose.yml
-├── pom.xml
-└── README.md
 ```
 
 ---
